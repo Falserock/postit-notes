@@ -1,0 +1,228 @@
+/*
+ * Post-It-Notes by Katy
+ * Styles for the Post-it look: coloured sections, shadows, mascots and the colour picker.
+ */
+
+.postit-marker-line {
+  color: var(--text-faint);
+  font-size: 0.85em;
+}
+
+/* Post-it card styling in Live Preview */
+.postit-line {
+  padding-left: 16px !important;
+  padding-right: 125px !important;
+  position: relative;
+}
+
+/* Keep bullet points inside the coloured background */
+.postit-line.HyperMD-list-line {
+  padding-left: 2.2em !important;
+  text-indent: -1em !important;
+}
+
+.postit-first {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding-top: 14px !important;
+  box-shadow:
+    0 -1px 4px rgba(0, 0, 0, 0.04),
+    4px 0 12px -3px rgba(0, 0, 0, 0.10),
+    -4px 0 12px -3px rgba(0, 0, 0, 0.08);
+  clip-path: inset(-20px -24px 0 -24px);
+}
+
+.postit-mid {
+  box-shadow:
+    4px 0 12px -3px rgba(0, 0, 0, 0.10),
+    -4px 0 12px -3px rgba(0, 0, 0, 0.08);
+  clip-path: inset(0 -24px 0 -24px);
+}
+
+.postit-last {
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  padding-bottom: 52px !important;
+  margin-bottom: 14px !important;
+}
+
+.postit-last::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  pointer-events: none;
+  z-index: -1;
+  box-shadow:
+    0 10px 20px -4px rgba(0, 0, 0, 0.16),
+    0 3px 6px rgba(0, 0, 0, 0.08),
+    4px 0 12px -3px rgba(0, 0, 0, 0.10),
+    -4px 0 12px -3px rgba(0, 0, 0, 0.08);
+  clip-path: inset(0 -24px -32px -24px);
+}
+
+.postit-only {
+  border-radius: 16px;
+  padding-top: 14px !important;
+  padding-bottom: 52px !important;
+  margin-bottom: 14px !important;
+  box-shadow:
+    0 10px 20px -4px rgba(0, 0, 0, 0.16),
+    0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Reading mode Post-it */
+.postit-reading {
+  padding: 0.6em 125px 0.6em 1.2em;
+  position: relative;
+}
+
+.postit-reading ul,
+.postit-reading ol {
+  padding-left: 1.5em;
+  margin: 0.3em 0;
+}
+
+.postit-reading.postit-first {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding-top: 1em;
+}
+
+.postit-reading.postit-last {
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  padding-bottom: 3.4em;
+  margin-bottom: 14px;
+  box-shadow:
+    0 10px 20px -4px rgba(0, 0, 0, 0.16),
+    0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Mascot in the bottom-right corner */
+.postit-mascot-wrap {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.98;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.10));
+}
+
+.postit-mascot-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Colour dot picker */
+.postit-picker {
+  position: fixed;
+  z-index: 10000;
+  display: grid;
+  grid-template-columns: repeat(8, 24px);
+  gap: 8px;
+  padding: 12px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-l);
+}
+
+.postit-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s ease;
+}
+
+.postit-dot:hover {
+  transform: scale(1.25);
+}
+
+.postit-none {
+  background: transparent;
+  position: relative;
+  border: 2px solid var(--text-muted);
+}
+
+.postit-none::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--text-muted);
+  transform: rotate(45deg);
+}
+
+.postit-pick {
+  margin-left: 10px;
+  padding: 2px 9px;
+  font-size: 0.8em;
+  cursor: pointer;
+  border-radius: 10px;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+}
+
+.postit-pick:hover {
+  color: var(--text-normal);
+}
+
+/* Code blocks: slightly darker band so they stand out inside a Post-it */
+.postit-line.HyperMD-codeblock {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.09)) !important;
+}
+
+.postit-reading pre {
+  background: rgba(0, 0, 0, 0.09) !important;
+  border-radius: 8px;
+}
+
+/* Code block language label (e.g. "Python"): let it spill past its own line and sit above the lines below.
+   The line's side shadow moves to ::before so it can't leak onto the lines next to it. */
+.postit-line.HyperMD-codeblock-begin {
+  z-index: 2;
+  box-shadow: none;
+  clip-path: inset(0 -24px -40px -24px);
+}
+
+.postit-line.HyperMD-codeblock-begin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  box-shadow:
+    4px 0 12px -3px rgba(0, 0, 0, 0.10),
+    -4px 0 12px -3px rgba(0, 0, 0, 0.08);
+  clip-path: inset(0 -24px 0 -24px);
+}
+
+.postit-line.HyperMD-codeblock-begin.postit-first {
+  clip-path: inset(-20px -24px -40px -24px);
+}
+
+.postit-line.HyperMD-codeblock-begin.postit-first::before {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  box-shadow:
+    0 -1px 4px rgba(0, 0, 0, 0.04),
+    4px 0 12px -3px rgba(0, 0, 0, 0.10),
+    -4px 0 12px -3px rgba(0, 0, 0, 0.08);
+  clip-path: inset(-20px -24px 0 -24px);
+}
+
+.postit-line .code-block-flair,
+.postit-reading .code-block-flair,
+.postit-reading .copy-code-button {
+  z-index: 3;
+}

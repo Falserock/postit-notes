@@ -1,0 +1,9 @@
+{
+  "id": "postit-notes",
+  "name": "Post-It-Notes",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Colour the full background of each section in a note so it looks like a Post-it.",
+  "author": "Katy",
+  "isDesktopOnly": false
+}
