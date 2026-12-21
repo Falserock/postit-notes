@@ -60,7 +60,7 @@ This plugin is not in the Obsidian community list yet, so install it with BRAT:
 
 1. In Obsidian, go to **Settings → Community plugins**, then install and enable **BRAT**.
 2. In BRAT's settings, choose **Add beta plugin**.
-3. Paste `https://github.com/YOURUSERNAME/postit-notes` and click **Add plugin**.
+3. Paste `https://github.com/Falserock/postit-notes` and click **Add plugin**.
 4. Turn on **Post-It-Notes** in Community plugins.
 
 ## Author
